@@ -1,12 +1,10 @@
-import { useEffect, useState } from "react"
-import axios from "axios"
-import Axios from "./components/axios"
-
+import "./App.css"
+import Logs from "./components/Pages/Logs"
 const App = () =>{
 
   return(
     <>
-      <Axios/>
+      <Logs/>
     </>
   )
 

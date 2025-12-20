@@ -1,0 +1,40 @@
+.loader-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dots span{
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background: white;
+  margin: 0 4px;
+  display: inline-block;
+  animation : bounce 1.3s infinite ease-in-out both;
+}
+
+.dots span:nth-child(1){
+  animation-delay : -0.32s;
+}
+
+.dots span:nth-child(2){
+  animation-delay : -0.16s;
+}
+
+@keyframes bounce {
+  0%{
+    transform:scale(0);
+    opacity : 0.6;
+  }
+  50%{
+    transform:scale(1);
+    opacity : .8;
+  }
+  100%{
+    transform:scale(0);
+    opacity : .6;
+  }
+
+}
