@@ -1,10 +1,12 @@
-import { getLogs } from "../Backend/services"
+import { getLatest } from "../Backend/services"
 import {useState, useEffect} from "react"
 import Loader from "../Loader/Loader"
+import AddLog from "./AddLog"
 
-const Logs = () =>{
+const Home = () =>{
 
     const [data, setData] = useState([])
+    const [Latest, setLatest] = useState([])
     const [error, setError] = useState(null)
     const [loading, setLoading] = useState(true)
 
@@ -16,7 +18,7 @@ const Logs = () =>{
             setLoading(true)
             setError(null)
 
-            const data = await getLogs()
+            const data = await getLatest()
             setData(data)
         }
         catch(err){
@@ -28,13 +30,23 @@ const Logs = () =>{
     }
 
     if (loading) return <Loader/>
+
+
+
     return(
         <>
-        <ul>
+        <h1>Latest Story and Advice</h1>
         {data.map(item => (
-                <li key={item.id}>log : {item.log}</li>
-        ))}
-        </ul>
+            <ul>
+                <li key={item.id}><h3>Log:</h3> {item.log}</li>
+                <li key={item.id}><h3>Mentor:</h3> {item.advice}</li>
+                <li><h3>Expense : </h3>{item.expense_advice}</li>
+            </ul>
+        ))} 
+
+
+        <AddLog/>
+
         </>
     )
 
@@ -42,4 +54,4 @@ const Logs = () =>{
 }
 
 
-export default Logs
+export default Home

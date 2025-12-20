@@ -1,10 +1,10 @@
 import "./App.css"
-import Logs from "./components/Pages/Logs"
+import Home from "./components/Pages/Home"
 const App = () =>{
 
   return(
     <>
-      <Logs/>
+      <Home/>
     </>
   )
 
