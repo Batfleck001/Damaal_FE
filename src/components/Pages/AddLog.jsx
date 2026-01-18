@@ -2,7 +2,8 @@ import  { postLog } from "../Backend/services"
 import { useState } from  "react"
 
 const AddLog = () => {
-    const [log, setLog] = useState([])
+    const [log, setLog] = useState("")
+    const [post, setPost] = useState([])
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState(null)
     const [success, setSuccess] = useState(null)
@@ -15,7 +16,7 @@ const AddLog = () => {
         setSuccess(null)
 
         try{
-            const res = postLog({
+            const res = await postLog({
                 log : log,
                 expense : {food: {
                 amount: 500,
@@ -37,21 +38,28 @@ const AddLog = () => {
 
     return(
         <>
-            <h1>Add Today's Storyyy</h1>
+            <div className="add-log-container">
+            <h1 className="title">Add Today's Storyyy</h1>
             <form onSubmit={handleSubmit}>
                 <textarea
-                    type="text"
-                    value = {log}
-                    onChange = {(e) => setLog(e.target.value)}
-                    placeholder="What happened today"
-                    required />
-                <button type="submit" disabled={loading}>{loading ? "Saving..." : "Add Log"}</button>
+                className="text-area"
+                value={log}
+                onChange={(e) => setLog(e.target.value)}
+                placeholder="What happened today"
+                required
+                />
+                <select>
+                    <option value="food">Food Expense</option>
+                    <option value="travel">Travel Expense</option>
+
+                    </select>
+                <button type="submit" className="btn" disabled={loading}>{loading ? "Saving..." : "Add Log"}</button>
 
                 </form>
 
                 {error && <p style= {{color:"red"}}>{error}</p>}
                 {success && <p style={{color: "green"}}>{success}</p>}
-
+            </div>
         </>
     )
 

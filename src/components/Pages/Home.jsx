@@ -35,18 +35,20 @@ const Home = () =>{
 
     return(
         <>
-        <h1>Latest Story and Advice</h1>
+        <div className="home-container">
+        <div>
+        <h1>Last Updated Story and Its Advice</h1>
         {data.map(item => (
             <ul>
-                <li key={item.id}><h3>Log:</h3> {item.log}</li>
-                <li key={item.id}><h3>Mentor:</h3> {item.advice}</li>
-                <li><h3>Expense : </h3>{item.expense_advice}</li>
+                <li key={item.id}><h3>Log</h3> <div className="text-container"> {item.log}</div></li>
+                <li key={item.id}><h3>Mentor</h3> <div className="text-container"> {item.advice}</div></li>
+                <li><h3>Expense </h3> <div className="text-container">{item.expense_advice} </div></li>
             </ul>
         ))} 
-
+        </div>
 
         <AddLog/>
-
+        </div>
         </>
     )
 

@@ -1,7 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&display=swap');
+
 *{
     margin: 0%;
     padding: 0%;
     box-sizing: border-box;
     color : white;
     background-color: black;
+    font-family: "Averia Gruesa Libre", system-ui;
+    font-weight: 300;
+    font-style: normal;
+}
+body{
+    padding : 5px;
+    height : 100vh;
+    width : auto;
+    display : flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:root{
+    --h : 30px;
+    --p : 15px;
+}
+
+.title{
+    font-size : var(--h);
+}
+
+.text-area {
+    width: 500px;
+    min-height: 120px;
+    padding: 8px;
+    border: 1px solid rgb(78, 78, 78);
+    background-color: rgb(41, 41, 41);
+    border-radius: 5px;
+    box-shadow: inset 2px 3px 10px black;
+    resize: none;
+    color: white;
+}
+.text-area:focus {
+  outline: none;
+}
+.text-container{
+    border : 1px solid rgb(78, 78, 78);
+    background-color : rgb(41, 41, 41);
+    padding : 5px;
+    border-radius : 5px;
+    box-shadow : inset 2px 3px 10px black;
+}
+.btn{
+    padding-inline: 20px;
+    padding-block: 5px;
+    border : 1px solid white;
+    font-size : var(--p);
+}
+
+.home-container{
+    display : flex;
+    flex-direction : row;
+    align-items : center;
+    justify-content : center;
+    gap : 20px;
+}
+
+.add-log-container{
+    display : flex;
+    flex-direction : column;
+    align-items : center;
+    justify-content : center;
+    gap : 10px;
+    border : 1px solid rgb(78, 78, 78);
+    padding : 10px;
+    border-radius : 5px;
+    box-shadow : inset 2px 3px 10px rgb(15, 15, 15);
 }
